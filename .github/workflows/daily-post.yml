@@ -1,0 +1,48 @@
+name: Daily post
+
+on:
+  schedule:
+    - cron: "0 17 * * *"   # 18:00 Paris in winter, 19:00 in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          pip install -q pillow
+      - name: Pick the next post
+        id: pick
+        run: |
+          day=$(python -c "import json,os;print((json.load(open('state.json')) if os.path.exists('state.json') else {}).get('last_day',0)+1)")
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+      - name: Make the picture
+        run: python pipeline/generate.py --day ${{ steps.pick.outputs.day }}
+      - name: Save the picture to the repository
+        run: |
+          git config user.name "daily-post-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add media
+          git commit -m "Add picture for day ${{ steps.pick.outputs.day }}" || echo "picture already saved"
+          git push
+      - name: Publish to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/media
+        run: python pipeline/post_instagram.py --day ${{ steps.pick.outputs.day }}
+      - name: Remember what was posted
+        run: |
+          git add state.json 2>/dev/null || true
+          git commit -m "Mark day ${{ steps.pick.outputs.day }} as posted" || echo "nothing posted (dry run)"
+          git push
