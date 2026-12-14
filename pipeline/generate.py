@@ -29,7 +29,7 @@ def load_post(day):
 def fetch_character(scene, tries=4):
     prompt = f"{c.CHARACTER}, {scene}, {c.STYLE}"
     url = (c.IMAGE_API + urllib.parse.quote(prompt)
-           + f"?width={c.IMAGE_SIZE}&height={c.IMAGE_SIZE}&seed={c.SEED}")
+           + f"?width={c.IMAGE_W}&height={c.IMAGE_H}&seed={c.SEED}")
     for attempt in range(1, tries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "daily-post-bot"})
@@ -51,8 +51,8 @@ def fetch_character(scene, tries=4):
 
 
 def placeholder():
-    img = Image.new("RGB", (c.IMAGE_SIZE, c.IMAGE_SIZE), (243, 214, 200))
-    ImageDraw.Draw(img).ellipse((234, 184, 534, 484), fill=(200, 60, 60))
+    img = Image.new("RGB", (c.IMAGE_W, c.IMAGE_H), (243, 214, 200))
+    ImageDraw.Draw(img).ellipse((280, 192, 580, 492), fill=(200, 60, 60))
     return img
 
 
@@ -83,8 +83,8 @@ def compose(post, picture):
     cream, navy, red, grey = (250, 245, 236), (24, 40, 80), (200, 50, 50), (110, 110, 120)
     canvas = Image.new("RGB", (W, H), cream)
     top = 860
-    # Keep the bottom of the picture: the free image service puts its logo in that corner.
-    pic = picture.resize((W, W), Image.LANCZOS).crop((0, W - top, W, W))
+    # The picture is requested in the same shape as this area, so nothing is cropped off.
+    pic = picture.resize((W, top), Image.LANCZOS)
     canvas.paste(pic, (0, 0))
     d = ImageDraw.Draw(canvas)
     d.rectangle((0, top, W, top + 10), fill=red)
