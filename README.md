@@ -25,7 +25,7 @@ Until the two Instagram secrets exist it is a **dry run**: it makes the picture 
 4. In Meta Business Suite > Settings > System users: a system user with **Manage app** on the app and **Content** on the Instagram account. Generate a token for the app with `instagram_basic` and `instagram_content_publish`, expiry **Never**.
 5. In this repository: Settings > Secrets and variables > Actions:
    - secret `IG_ACCESS_TOKEN` = that token
-   - variable `IG_USER_ID` = the Instagram account ID shown in Business Suite (starts with 1784)
+   - optional variable `IG_USER_ID`: the workflow already uses @maelle.speaks.french's ID (17841440320687934); set this only to post to another account
 6. Actions tab > Daily post > Run workflow, to test.
 
 ## Good to know
