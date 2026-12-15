@@ -28,7 +28,7 @@ Until the two Instagram secrets exist it is a **dry run**: it makes the picture 
 ## Good to know
 - The long-lived token expires after about 60 days. Generate a new one and replace the secret, or the posts stop (the run fails and GitHub emails you).
 - The queue holds 30 posts. On day 31 the run fails with "No post for day 31". Add posts to `content/build_posts.py` and run it.
-- The free image model cannot copy a reference face, so Maëlle varies a little between pictures. The beret, glasses and stripes keep her recognisable. Pictures are 768 px upscaled and carry a small Pollinations logo.
+- The free image model cannot copy a reference face, so Maëlle varies a little between pictures. The beret, glasses and stripes keep her recognisable. Pictures are about 860x684 px, upscaled and carry a small Pollinations logo.
 - TikTok is not automated: its posting API only publishes privately until TikTok has audited the app. Upload the same cards there by hand, with the AI label on.
 - Not tested yet: the live image call and the live Instagram call. Both hosts are blocked where this was written. The layout, queue and dry run were tested.
 
