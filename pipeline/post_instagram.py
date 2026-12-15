@@ -1,4 +1,4 @@
-"""Publish one prepared post to Instagram with the official API (Instagram Login path).
+"""Publish one prepared post to Instagram with the official API (Facebook Login / system-user path).
 
     python pipeline/post_instagram.py --day 3
 
@@ -10,7 +10,9 @@ import argparse, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 import config as c
 
-API = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v25.0")
+# A system-user token from Meta Business Suite works on graph.facebook.com with the
+# Instagram account ID (17841...), and never expires.
+API = "https://graph.facebook.com/" + os.environ.get("IG_API_VERSION", "v25.0")
 
 
 def call(method, path, **params):
