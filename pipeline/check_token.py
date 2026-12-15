@@ -26,3 +26,5 @@ print("fb permissions:", [p.get("permission") + ":" + p.get("status") for p in p
 print("fb IG object:", get("graph.facebook.com", IG_ID, fields="id,username"))
 print("fb /me/accounts:", get("graph.facebook.com", "me/accounts", fields="id,name,instagram_business_account"))
 print("ig /me:", get("graph.instagram.com", "me", fields="user_id,username"))
+print("fb IG via Page:", get("graph.facebook.com", "1504070639460911", fields="instagram_business_account{id,username}"))
+print("fb publish limit:", get("graph.facebook.com", f"{IG_ID}/content_publishing_limit"))
