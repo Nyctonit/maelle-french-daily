@@ -19,14 +19,17 @@ Posts one French-phrase card a day to Instagram, with no paid tools.
 Until the two Instagram secrets exist it is a **dry run**: it makes the picture and posts nothing.
 
 ## One-time setup (only the account owner can do these)
-1. Create the Instagram account, switch it to a **professional (Creator)** account and turn on the **AI-generated profile** label.
-2. Put this folder in a **public** GitHub repository. Instagram downloads each picture by URL, so `media/` must be publicly readable. No secret is stored in the files.
-3. At developers.facebook.com create an app, add **Instagram > API setup with Instagram login**, add your account and generate a long-lived token with `instagram_business_basic` and `instagram_business_content_publish`. Official guide: https://developers.facebook.com/docs/instagram-platform/content-publishing/
-4. In the repository: Settings > Secrets and variables > Actions, add `IG_USER_ID` and `IG_ACCESS_TOKEN`.
-5. Actions tab > Daily post > Run workflow, to test.
+1. Instagram professional (Creator) account with the **AI-generated profile** label on.
+2. This repository must be **public**: Instagram downloads each picture by URL. No secret is stored in the files.
+3. Meta for Developers app with the Instagram use case, linked to a business portfolio that owns the Instagram account.
+4. In Meta Business Suite > Settings > System users: a system user with **Manage app** on the app and **Content** on the Instagram account. Generate a token for the app with `instagram_basic` and `instagram_content_publish`, expiry **Never**.
+5. In this repository: Settings > Secrets and variables > Actions:
+   - secret `IG_ACCESS_TOKEN` = that token
+   - variable `IG_USER_ID` = the Instagram account ID shown in Business Suite (starts with 1784)
+6. Actions tab > Daily post > Run workflow, to test.
 
 ## Good to know
-- The long-lived token expires after about 60 days. Generate a new one and replace the secret, or the posts stop (the run fails and GitHub emails you).
+- The system-user token does not expire. If it is ever revoked, generate a new one and replace the secret; until then runs fail and GitHub emails you.
 - The queue holds 30 posts. On day 31 the run fails with "No post for day 31". Add posts to `content/build_posts.py` and run it.
 - The free image model cannot copy a reference face, so Maëlle varies a little between pictures. The beret, glasses and stripes keep her recognisable. Pictures are about 860x684 px, upscaled and carry a small Pollinations logo.
 - TikTok is not automated: its posting API only publishes privately until TikTok has audited the app. Upload the same cards there by hand, with the AI label on.
