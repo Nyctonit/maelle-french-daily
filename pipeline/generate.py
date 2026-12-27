@@ -4,6 +4,9 @@
     python pipeline/generate.py --day 3    # a specific post
     python pipeline/generate.py --offline  # no network: plain background (layout test only)
 
+If the post already has a picture in media/, it is kept: pictures checked in advance are used as
+they are. Delete the file to make a new one.
+
 Prints the path of the JPEG it wrote. Does not change state.json.
 """
 import argparse, io, json, sys, time, urllib.error, urllib.parse, urllib.request
@@ -120,9 +123,12 @@ def main():
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args()
     post = load_post(a.day or next_day())
-    picture = placeholder() if a.offline else fetch_character(post["scene"])
     c.MEDIA.mkdir(exist_ok=True)
     out = c.MEDIA / f"day-{post['day']:03d}.jpg"
+    if out.exists() and not a.offline:
+        print(out, "(already made)")
+        return
+    picture = placeholder() if a.offline else fetch_character(post["scene"])
     compose(post, picture).save(out, "JPEG", quality=92)
     print(out)
 

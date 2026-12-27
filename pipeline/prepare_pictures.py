@@ -24,4 +24,4 @@ for r in json.loads((c.ROOT / "content" / "picture-requests.json").read_text(enc
         continue
     picture.save(path, "JPEG", quality=92)
     print(path, picture.size)
-    time.sleep(20)
+    time.sleep(45)          # the free service allows about one picture per 45 seconds
