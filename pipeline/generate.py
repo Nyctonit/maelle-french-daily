@@ -4,6 +4,9 @@
     python pipeline/generate.py --day 3    # a specific post
     python pipeline/generate.py --offline  # no network: plain background (layout test only)
 
+If the post already has a picture in media/, it is kept: pictures checked in advance are used as
+they are. Delete the file to make a new one.
+
 Prints the path of the JPEG it wrote. Does not change state.json.
 """
 import argparse, io, json, sys, time, urllib.error, urllib.parse, urllib.request
@@ -26,10 +29,11 @@ def load_post(day):
     sys.exit(f"No post for day {day}: the queue has {len(posts)} posts. Add more to content/posts.json.")
 
 
-def fetch_character(scene, tries=4):
-    prompt = f"{c.CHARACTER}, {scene}, {c.STYLE}"
+def fetch_character(scene, tries=4, seed=c.SEED, model=None, prompt=None):
+    prompt = prompt or f"{c.CHARACTER}, {scene}, {c.STYLE}"
     url = (c.IMAGE_API + urllib.parse.quote(prompt)
-           + f"?width={c.IMAGE_W}&height={c.IMAGE_H}&seed={c.SEED}")
+           + f"?width={c.IMAGE_W}&height={c.IMAGE_H}&seed={seed}"
+           + (f"&model={model}" if model else ""))
     for attempt in range(1, tries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "daily-post-bot"})
@@ -119,9 +123,12 @@ def main():
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args()
     post = load_post(a.day or next_day())
-    picture = placeholder() if a.offline else fetch_character(post["scene"])
     c.MEDIA.mkdir(exist_ok=True)
     out = c.MEDIA / f"day-{post['day']:03d}.jpg"
+    if out.exists() and not a.offline:
+        print(out, "(already made)")
+        return
+    picture = placeholder() if a.offline else fetch_character(post["scene"])
     compose(post, picture).save(out, "JPEG", quality=92)
     print(out)
 

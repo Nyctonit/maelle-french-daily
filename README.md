@@ -14,7 +14,7 @@ Posts one French-phrase video a day to Instagram, with no paid tools.
 
 ## What runs every day (17:00 UTC)
 1. Picks the next post from the queue.
-2. Asks the image API for Maëlle in that day's scene (same description and seed every time).
+2. Uses the picture in `media/` if that day already has a checked one. Otherwise it asks the image API for Maëlle in that day's scene.
 3. Builds the 1080x1350 card and saves it in `media/`.
 4. Turns the card and that day's voice recording into a 9:16 video (not saved in the repository).
 5. Uploads the video to Instagram as a Reel, shared to the feed, then records the day in `state.json`.
@@ -32,6 +32,11 @@ Until the two Instagram secrets exist it is a **dry run**: it makes the picture 
    - secret `IG_ACCESS_TOKEN` = that token
    - optional variable `IG_USER_ID`: the workflow already uses @maelle.speaks.french's ID (17841440320687934); set this only to post to another account
 6. Actions tab > Daily post > Run workflow, to test.
+
+## Checking pictures before they post
+The free image model sometimes distorts her face, so pictures are made and looked at ahead of time:
+1. List the days and seeds to try in `content/picture-requests.json` on a `claude/...` branch and push. The "Prepare pictures" workflow saves the results in `candidates/`. It never posts.
+2. Lay out the good ones with `compose` in `pipeline/generate.py`, save them as `media/day-NNN.jpg`, and delete `candidates/` before merging.
 
 ## Good to know
 - The system-user token does not expire. If it is ever revoked, generate a new one and replace the secret; until then runs fail and GitHub emails you.

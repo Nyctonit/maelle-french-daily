@@ -10,16 +10,12 @@ VOICE = ROOT / "content" / "voice"
 # One fixed description + one fixed seed keeps the character as stable as a free
 # text-to-image model allows. The strong accessories (beret, glasses, stripes) carry
 # the recognisability when the face drifts a little.
+# Close-ups only: this model distorts her face when it is small in the picture.
 CHARACTER = (
-    "Pixar style 3D cartoon render, stylized animated movie character, big expressive eyes, "
-    "Maelle, a cheerful young Parisian woman with a short chestnut bob haircut, round gold "
-    "glasses, light freckles, wearing a bright red beret and a navy and white horizontal "
-    "striped shirt"
+    "Pixar animated movie still, close-up face of Maelle, a cheerful 3D cartoon girl with huge "
+    "eyes, red beret, round gold glasses, short brown bob, navy and white striped shirt"
 )
-STYLE = (
-    "full body or waist-up shot, colorful cartoon background, soft warm lighting, "
-    "not a photo, not realistic, no text, no letters, no watermark"
-)
+STYLE = "blurred background, soft warm light, not a photo, no text"
 SEED = int(os.environ.get("CHARACTER_SEED", "2026"))
 
 IMAGE_API = "https://image.pollinations.ai/prompt/"   # free, no key, 1 image per 45 s per IP
