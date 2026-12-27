@@ -68,7 +68,7 @@ def fit(draw, text, font_path, max_width, start, floor=36):
 
 def wrap(draw, text, font, max_width):
     lines, line = [], ""
-    for word in text.split():
+    for word in text.split(" "):   # not split(): a no-break space must hold
         trial = f"{line} {word}".strip()
         if draw.textlength(trial, font=font) <= max_width or not line:
             line = trial
