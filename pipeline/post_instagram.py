@@ -44,7 +44,8 @@ def main():
 
     posts = json.loads(c.POSTS.read_text(encoding="utf-8"))
     post = next(p for p in posts if p["day"] == a.day)
-    user, token = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
+    user = (os.environ.get("IG_USER_ID") or "").strip()
+    token = (os.environ.get("IG_ACCESS_TOKEN") or "").strip()  # a pasted secret often ends in a newline
     if not (user and token):
         print("DRY RUN: IG_USER_ID / IG_ACCESS_TOKEN are not set, so nothing was posted.")
         return
