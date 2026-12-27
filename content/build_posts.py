@@ -35,7 +35,8 @@ P = [
 ("À la prochaine !", "ah la pro-shen", "Until next time!", "Merci pour ce soir. À la prochaine !", "Thanks for tonight. Until next time!", "A relaxed goodbye when you don't know when you'll meet again.", "blowing a kiss goodbye in front of the Eiffel Tower at sunset"),
 ]
 
-TAGS = "#learnfrench #frenchlesson #frenchphrases #speakfrench #frenchlanguage #languagelearning #paris #francais #aicharacter"
+# Instagram allows at most 5 hashtags per post.
+TAGS = "#learnfrench #frenchphrases #speakfrench #frenchlesson #aicharacter"
 
 posts = []
 for i, (fr, say, en, exfr, exen, tip, scene) in enumerate(P, 1):
