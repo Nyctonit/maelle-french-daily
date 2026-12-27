@@ -1,29 +1,47 @@
 [
  {
   "day": 3,
-  "seed": 7
+  "seed": 101,
+  "prompt": "cute 3D cartoon girl, Pixar style, close-up portrait, head and shoulders, big round eyes, happy smile, red beret, short brown bob hair, round gold glasses, freckles, navy and white striped shirt, small Paris cinema behind her , soft light, simple background"
  },
  {
   "day": 3,
-  "seed": 11
+  "seed": 102,
+  "prompt": "cute 3D cartoon girl, Pixar style, close-up portrait, head and shoulders, big round eyes, happy smile, red beret, short brown bob hair, round gold glasses, freckles, navy and white striped shirt, small Paris cinema behind her , soft light, simple background"
  },
  {
   "day": 3,
-  "seed": 42
+  "seed": 103,
+  "prompt": "cute 3D cartoon girl, Pixar style, close-up portrait, head and shoulders, big round eyes, happy smile, red beret, short brown bob hair, round gold glasses, freckles, navy and white striped shirt, small Paris cinema behind her , soft light, simple background"
  },
  {
   "day": 3,
-  "seed": 7,
-  "model": "flux"
+  "seed": 201,
+  "prompt": "Pixar animated movie still, close-up face of a cheerful cartoon girl with huge eyes, red beret, round glasses, brown bob, striped shirt, small Paris cinema behind her, plain pastel background"
  },
  {
   "day": 3,
-  "seed": 11,
-  "model": "flux"
+  "seed": 202,
+  "prompt": "Pixar animated movie still, close-up face of a cheerful cartoon girl with huge eyes, red beret, round glasses, brown bob, striped shirt, small Paris cinema behind her, plain pastel background"
  },
  {
   "day": 3,
-  "seed": 42,
-  "model": "flux"
+  "seed": 203,
+  "prompt": "Pixar animated movie still, close-up face of a cheerful cartoon girl with huge eyes, red beret, round glasses, brown bob, striped shirt, small Paris cinema behind her, plain pastel background"
+ },
+ {
+  "day": 3,
+  "seed": 301,
+  "prompt": "flat vector illustration, close-up portrait of a smiling girl, red beret, round gold glasses, short brown bob, navy striped shirt, small Paris cinema behind her, clean lines, simple shapes, cream background"
+ },
+ {
+  "day": 3,
+  "seed": 302,
+  "prompt": "flat vector illustration, close-up portrait of a smiling girl, red beret, round gold glasses, short brown bob, navy striped shirt, small Paris cinema behind her, clean lines, simple shapes, cream background"
+ },
+ {
+  "day": 3,
+  "seed": 303,
+  "prompt": "flat vector illustration, close-up portrait of a smiling girl, red beret, round gold glasses, short brown bob, navy striped shirt, small Paris cinema behind her, clean lines, simple shapes, cream background"
  }
 ]
