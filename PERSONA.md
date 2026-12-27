@@ -19,7 +19,7 @@
 - Every post says she is an AI-generated character ("Images virtuelles").
 - The Instagram profile carries the "AI-generated profile" label.
 - Paid or affiliate posts are marked as advertising ("Publicité" / "Collaboration commerciale").
-- No real person's face, name or voice. No medical, legal or financial advice.
+- No real person's face or name, and no imitation of a known person's voice. Her voice is Kokoro's French voice, trained on the published SIWIS recordings (CC BY 4.0); every video credits them. No medical, legal or financial advice.
 
 ## Profile text
 **Name:** Maëlle · French in 10 seconds
@@ -27,7 +27,7 @@
 **Handle idea:** @maelle.speaks.french (check it is free; change IG_HANDLE if not)
 
 ## Content formats
-1. Daily phrase card (automated, built now).
+1. Daily phrase video with her voice (automated); the picture card is the fallback.
 2. Weekly recap carousel of the 7 phrases (next step).
 3. "Tourist vs. local" phrase pairs (next step).
 

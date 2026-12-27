@@ -5,6 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTS = ROOT / "content" / "posts.json"
 STATE = ROOT / "state.json"
 MEDIA = ROOT / "media"
+VOICE = ROOT / "content" / "voice"
 
 # One fixed description + one fixed seed keeps the character as stable as a free
 # text-to-image model allows. The strong accessories (beret, glasses, stripes) carry
@@ -29,3 +30,5 @@ FONT_BOLD = os.environ.get("FONT_BOLD", "/usr/share/fonts/truetype/dejavu/DejaVu
 FONT_REG = os.environ.get("FONT_REG", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 HANDLE = os.environ.get("IG_HANDLE", "@maelle.speaks.french")
 DISCLOSURE = "AI-generated character · Images virtuelles"
+DISCLOSURE_VIDEO = "AI-generated character and voice · Images virtuelles"
+VOICE_CREDIT = "Voice: Kokoro, trained on SIWIS recordings (CC BY 4.0)"
