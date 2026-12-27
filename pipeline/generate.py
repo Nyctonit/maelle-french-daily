@@ -26,10 +26,11 @@ def load_post(day):
     sys.exit(f"No post for day {day}: the queue has {len(posts)} posts. Add more to content/posts.json.")
 
 
-def fetch_character(scene, tries=4):
-    prompt = f"{c.CHARACTER}, {scene}, {c.STYLE}"
+def fetch_character(scene, tries=4, seed=c.SEED, model=None, prompt=None):
+    prompt = prompt or f"{c.CHARACTER}, {scene}, {c.STYLE}"
     url = (c.IMAGE_API + urllib.parse.quote(prompt)
-           + f"?width={c.IMAGE_W}&height={c.IMAGE_H}&seed={c.SEED}")
+           + f"?width={c.IMAGE_W}&height={c.IMAGE_H}&seed={seed}"
+           + (f"&model={model}" if model else ""))
     for attempt in range(1, tries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "daily-post-bot"})

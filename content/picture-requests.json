@@ -1,0 +1,29 @@
+[
+ {
+  "day": 3,
+  "seed": 7
+ },
+ {
+  "day": 3,
+  "seed": 11
+ },
+ {
+  "day": 3,
+  "seed": 42
+ },
+ {
+  "day": 3,
+  "seed": 7,
+  "model": "flux"
+ },
+ {
+  "day": 3,
+  "seed": 11,
+  "model": "flux"
+ },
+ {
+  "day": 3,
+  "seed": 42,
+  "model": "flux"
+ }
+]
